@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+/* Scroll suave para os links âncora do header */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Foco de teclado visível e consistente em toda interação */
+:focus-visible {
+  outline: 2px solid #1f6f64;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Reveal ao scroll — estado inicial */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Linhas-guia de precisão do Hero — partem levemente desalinhadas
+   e se ajustam ao grid exato quando a página carrega. */
+.precision-line {
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.precision-line.is-aligned {
+  opacity: var(--line-opacity, 1);
+  transform: translate(0, 0) rotate(0deg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .precision-line {
+    opacity: var(--line-opacity, 1);
+    transform: none;
+  }
+}
