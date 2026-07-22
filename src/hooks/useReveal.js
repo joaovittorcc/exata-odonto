@@ -1,11 +1,13 @@
 import { useEffect, useRef } from "react";
 
+const DEFAULT_OPTIONS = { threshold: 0.15 };
+
 /**
  * Adiciona a classe `is-visible` quando o elemento entra na viewport,
  * disparando o reveal de scroll definido em index.css.
  * Respeita prefers-reduced-motion via CSS (o elemento já fica visível).
  */
-export function useReveal(options = { threshold: 0.15 }) {
+export function useReveal(options = DEFAULT_OPTIONS) {
   const ref = useRef(null);
 
   useEffect(() => {

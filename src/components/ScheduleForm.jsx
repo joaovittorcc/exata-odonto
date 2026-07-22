@@ -119,11 +119,13 @@ export default function ScheduleForm() {
                       autoComplete="name"
                       value={answers.name}
                       onChange={(e) => setAnswers({ ...answers, name: e.target.value })}
+                      aria-invalid={touched && !nameValid}
+                      aria-describedby={touched && !nameValid ? "name-error" : undefined}
                       className="w-full rounded-xl bg-paper px-4 py-3 text-ink placeholder:text-ink/40"
                       placeholder="Ex.: Maria Silva"
                     />
                     {touched && !nameValid && (
-                      <p className="mt-1.5 text-sm text-amber-200">
+                      <p id="name-error" className="mt-1.5 text-sm text-amber-200">
                         Informe seu nome para continuar.
                       </p>
                     )}
@@ -140,11 +142,13 @@ export default function ScheduleForm() {
                       autoComplete="tel"
                       value={answers.phone}
                       onChange={(e) => setAnswers({ ...answers, phone: e.target.value })}
+                      aria-invalid={touched && !phoneValid}
+                      aria-describedby={touched && !phoneValid ? "phone-error" : undefined}
                       className="w-full rounded-xl bg-paper px-4 py-3 font-mono text-ink placeholder:text-ink/40"
                       placeholder="(62) 99999-9999"
                     />
                     {touched && !phoneValid && (
-                      <p className="mt-1.5 text-sm text-amber-200">
+                      <p id="phone-error" className="mt-1.5 text-sm text-amber-200">
                         Informe um WhatsApp válido com DDD.
                       </p>
                     )}
@@ -192,7 +196,12 @@ export default function ScheduleForm() {
                     <legend className="font-display font-semibold text-lg mb-4">
                       Melhor período?
                     </legend>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div
+                      className="grid grid-cols-2 gap-3"
+                      role="group"
+                      aria-label="Melhor período"
+                      aria-describedby={touched && !answers.period ? "period-error" : undefined}
+                    >
                       {PERIOD_OPTIONS.map((opt) => {
                         const Icon = opt.icon;
                         const active = answers.period === opt.value;
@@ -219,7 +228,7 @@ export default function ScheduleForm() {
                       })}
                     </div>
                     {touched && !answers.period && (
-                      <p className="mt-2 text-sm text-amber-200">
+                      <p id="period-error" className="mt-2 text-sm text-amber-200">
                         Escolha um período para continuar.
                       </p>
                     )}

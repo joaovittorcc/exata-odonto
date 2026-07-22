@@ -73,9 +73,7 @@ export default function Footer() {
         <p>© {new Date().getFullYear()} {contact.clinicName}. Todos os direitos reservados.</p>
         <p>
           Desenvolvido por{" "}
-          <a href="#top" className="font-semibold text-paper/80 hover:text-paper transition-colors">
-            Evodev Studio
-          </a>
+          <span className="font-semibold text-paper/80">Evodev Studio</span>
         </p>
       </div>
     </footer>
